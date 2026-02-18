@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Detalle Especial</title>
+
+<style>
+    body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background: linear-gradient(135deg, #ffdde1, #ee9ca7);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        text-align: center;
+    }
+
+    .contenedor {
+        background: white;
+        padding: 30px;
+        border-radius: 20px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        max-width: 600px;
+        animation: aparecer 1s ease;
+    }
+
+    @keyframes aparecer {
+        from { opacity: 0; transform: scale(0.9); }
+        to { opacity: 1; transform: scale(1); }
+    }
+
+    .corazon {
+        font-size: 22px;
+        line-height: 1.4;
+        margin: 20px 0;
+        animation: latido 1.5s infinite;
+    }
+
+    @keyframes latido {
+        0% { transform: scale(1); }
+        50% { transform: scale(1.05); }
+        100% { transform: scale(1); }
+    }
+
+    button {
+        padding: 10px 18px;
+        font-size: 16px;
+        border-radius: 10px;
+        border: none;
+        background: #ff4d6d;
+        color: white;
+        cursor: pointer;
+        transition: 0.3s;
+        margin-top: 10px;
+    }
+
+    button:hover {
+        background: #e63956;
+        transform: scale(1.05);
+    }
+
+    .mensaje {
+        margin-top: 20px;
+        font-size: 20px;
+        font-weight: bold;
+        color: #d6336c;
+        min-height: 50px;
+        border-top: 2px dashed #ffc2d1;
+        padding-top: 15px;
+    }
+
+    .cursor {
+        display: inline-block;
+        animation: parpadeo 0.8s infinite;
+    }
+
+    @keyframes parpadeo {
+        50% { opacity: 0; }
+    }
+</style>
+</head>
+
+<body>
+
+<div class="contenedor">
+    <h2>🌻 Un detalle para ti 🌻</h2>
+
+    <div class="corazon">
+        🌻🌻🌻🌻🌻🌻🌻🌻🌻🌻<br>
+        🌻🌻🌻🌻🌻🌻   🌻🌻🌻🌻🌻🌻<br>
+        🌻🌻🌻🌻🌻🌻🌻 🌻🌻🌻🌻🌻🌻🌻<br>
+         🌻🌻🌻🌻🌻🌻🌻🌻🌻🌻🌻🌻🌻<br>
+          🌻🌻🌻🌻🌻🌻🌻🌻🌻🌻🌻<br>
+            🌻🌻🌻🌻🌻🌻🌻<br>
+              🌻🌻🌻🌻🌻<br>
+                🌻🌻🌻<br>
+                  🌻
+    </div>
+
+    <button onclick="fraseAleatoria()">💖 Mostrar mensaje</button>
+
+    <div class="mensaje" id="salida"></div>
+</div>
+
+<script>
+const frases = [
+    "Iluminas mi vida como un girasol 🌻",
+    "Tu sonrisa alegra mis días 😊",
+    "Gracias por existir 💕",
+    "Eres alguien muy especial 💖",
+    "Nunca cambies ✨",
+    "Contigo todo es mejor ❤️",
+    "Tu amistad es un regalo 🎁",
+    "Siempre puedes contar conmigo 🤝",
+    "Eres pura magia ✨",
+    "El mundo es mejor contigo 🌎💖",
+    "Desde que llegaste, mis días son más bonitos 😊",
+    "Desde que llegaste, mis días son más bonitos 😊",
+"Tu sonrisa tiene el poder de alegrarlo todo 💕",
+"No sé qué hiciste, pero me encantas ❤️",
+"Pensar en ti es mi parte favorita del día ✨",
+"Tienes algo que hace latir mi corazón más rápido 💓",
+"Eres esa casualidad que quiero que se vuelva destino 💖",
+"Contigo, todo se siente especial 🌸",
+"Si fueras un sueño, no querría despertar 💭",
+"Me gustas más de lo que imaginé 💕",
+"Tu presencia ilumina mi mundo ☀️",
+"Desde que te conocí, sonrío sin razón 😊",
+"Tu voz tiene algo que calma mi alma 💗",
+"No sabía que alguien podía gustarme tanto ❤️",
+"Cada pensamiento tuyo me roba un suspiro 💓",
+"Eres mi distracción favorita 😌",
+"Contigo hasta lo simple es mágico ✨",
+"Tus ojos tienen algo que me atrapa 💖",
+"Desde que apareciste, todo tiene más color 🌈",
+"Eres esa persona que no sabía que necesitaba 💕",
+"Me encanta la forma en que existes 💫",
+"Tu risa es mi sonido favorito 🎶",
+"Me haces feliz sin siquiera intentarlo 💖",
+"Tienes el don de mejorar mis días 😊",
+"Desde que llegaste, todo es diferente 💓",
+"Eres mi pensamiento constante 💭",
+"Tu energía es simplemente irresistible ✨",
+"No hay día en que no piense en ti 💗",
+"Eres mi casualidad más bonita 🌸",
+"Me encantas más de lo que debería 😌",
+"Tienes algo que no puedo explicar ❤️",
+"Desde que te vi, algo cambió en mí 💕",
+"Tu forma de ser me tiene completamente cautivado/a 💖",
+"No sabía que alguien podía hacerme sentir así 💓",
+"Tu sonrisa debería ser patrimonio de la felicidad 😊",
+"Eres mi momento favorito del día ✨",
+"Contigo, hasta el silencio se siente bien 💗",
+"Me haces sonreír como nadie más 😍",
+"Eres esa persona que alegra mis pensamientos 💭",
+"No sé cómo lo haces, pero me fascinas 💖",
+"Tienes una magia que me envuelve ✨",
+"Pensar en ti es inevitable 💕",
+"Tu existencia hace todo más bonito 🌸",
+"Eres mi razón favorita para sonreír 😊",
+"Desde que llegaste, todo tiene sentido 💓",
+"Tu mirada tiene algo que me desarma 💖",
+"Me encantas en formas que no imaginaba ❤️",
+"Cada detalle tuyo me enamora más ✨",
+"Eres esa persona que alegra mi corazón 💗",
+"Contigo todo es más dulce 🍭",
+"Tienes algo que simplemente me encanta 💕",
+"Tu sonrisa ilumina incluso mis días grises ☀️",
+"Desde que apareciste, todo es más bonito 💖",
+"Eres mi pensamiento feliz 😊",
+"No sabía que alguien podía gustarme tanto 💓",
+"Tienes algo que me roba la calma ❤️",
+"Contigo, todo es mejor ✨",
+"Eres mi coincidencia favorita 💕",
+"Tu risa alegra mi alma 💗",
+"Pensarte se ha vuelto mi hábito favorito 💭",
+"Eres simplemente especial 💖",
+"Desde que te conocí, el mundo es más bonito 🌎",
+"Tu presencia cambia mi estado de ánimo 😊",
+"No sabía que alguien podía hacerme sonreír así 💕",
+"Eres esa persona que alegra mis días 💓",
+"Tu voz es mi paz favorita 💗",
+"Cada momento contigo vale oro ✨",
+"Me haces sentir cosas inexplicables ❤️",
+"Eres mi alegría inesperada 💖",
+"Contigo todo es más brillante ✨",
+"Tienes el poder de alegrarme siempre 😊",
+"Eres mi sonrisa involuntaria 😌",
+"Desde que llegaste, todo es más cálido 💕",
+"Tu energía es adictiva ✨",
+"No dejo de pensar en ti 💭",
+"Eres mi pensamiento favorito 💖",
+"Tu mirada tiene algo hipnotizante 💓",
+"Contigo todo es más bonito 🌸",
+"Me haces feliz sin darte cuenta 😊",
+"Eres simplemente encantador/a ❤️",
+"Tienes algo que me atrapa 💗",
+"Tu forma de ser me encanta 💕",
+"Desde que apareciste, sonrío más 😊",
+"Eres mi casualidad perfecta 💖",
+"No sabía que alguien podía gustarme así 💓",
+"Tu sonrisa es mi debilidad ❤️",
+"Pensarte es inevitable 💭",
+"Eres esa persona especial ✨",
+"Contigo todo se siente mágico 💗",
+"Me encantas más cada día 💕",
+"Tienes algo único 💖",
+"Desde que llegaste, todo tiene más luz ✨",
+"Tu risa alegra mi corazón 💓",
+"Eres mi alegría favorita 😊",
+"No dejo de sonreír por ti 💕",
+"Tu presencia es simplemente hermosa 💖",
+"Me haces sentir increíble ❤️",
+"Eres mi pensamiento bonito 💭",
+"Contigo todo es especial 🌸",
+"Tienes algo que enamora 💗",
+"Eres simplemente maravilloso/a 💕",
+"Tu sonrisa tiene el poder de alegrarlo todo 💕",,
+"No sé qué hiciste, pero me encantas ❤️",
+"Pensar en ti es mi parte favorita del día ✨",
+"Tienes algo que hace latir mi corazón más rápido 💓",
+"Eres esa casualidad que quiero que se vuelva destino 💖",
+"Contigo, todo se siente especial 🌸",
+"Si fueras un sueño, no querría despertar 💭",
+"Me gustas más de lo que imaginé 💕",
+"Tu presencia ilumina mi mundo ☀️"
+];
+
+function escribirTexto(texto, elemento) {
+    elemento.innerHTML = "";
+    let i = 0;
+
+    const intervalo = setInterval(() => {
+        elemento.innerHTML =
+            "❤️ " + texto.substring(0, i) + "<span class='cursor'>|</span>";
+        i++;
+
+        if (i > texto.length) {
+            clearInterval(intervalo);
+            elemento.innerHTML = "❤️ " + texto + " ❤️";
+        }
+    }, 40);
+}
+
+function sonido() {
+    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+
+    osc.type = "sine";
+    osc.frequency.value = 880;
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+
+    osc.start();
+    gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.3);
+    osc.stop(ctx.currentTime + 0.3);
+}
+
+function fraseAleatoria() {
+    const salida = document.getElementById("salida");
+    const random = Math.floor(Math.random() * frases.length);
+
+    sonido();
+    escribirTexto(frases[random], salida);
+}
+</script>
+
+</body>
+</html>
